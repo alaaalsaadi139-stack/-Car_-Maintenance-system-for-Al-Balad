@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<section class="cards">
+    <div class="card">
+        <span>Customers</span>
+        <b>{{stats.customers}}</b>
+    </div>
+
+    <div class="card">
+        <span>Vehicles</span>
+        <b>{{stats.vehicles}}</b>
+    </div>
+
+    <div class="card">
+        <span>Bookings</span>
+        <b>{{stats.bookings}}</b>
+    </div>
+
+    <div class="card">
+        <span>Total Income</span>
+        <b>{{'%.3f'|format(stats.income)}} OMR</b>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Latest Bookings</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Plate</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for b in latest %}
+        <tr>
+            <td>#{{b.id}}</td>
+            <td>{{b.full_name}}</td>
+            <td>{{b.plate_number}}</td>
+            <td>{{b.service_name}}</td>
+            <td>{{b.booking_date}} {{b.booking_time}}</td>
+            <td><span class="status">{{b.status}}</span></td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+
+{% endblock %}

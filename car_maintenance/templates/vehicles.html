@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Vehicles
+{% endblock %}
+
+{% block content %}
+
+<section class="grid">
+
+    <form class="panel form" method="post">
+        <h2>Add Vehicle</h2>
+
+        <select name="customer_id" required>
+            {% for c in customers %}
+            <option value="{{c.id}}">
+                {{c.full_name}}
+            </option>
+            {% endfor %}
+        </select>
+
+        <input name="plate_number" placeholder="Plate Number" required>
+        <input name="brand" placeholder="Brand" required>
+        <input name="model" placeholder="Model" required>
+        <input name="year" placeholder="Year" type="number">
+
+        <select name="fuel_type">
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>Hybrid</option>
+            <option>Electric</option>
+        </select>
+
+        <input name="mileage" placeholder="Mileage" type="number">
+
+        <button>Add Vehicle</button>
+    </form>
+
+    <div class="panel">
+        <h2>Vehicle List</h2>
+
+        <table>
+            <tr>
+                <th>Owner</th>
+                <th>Plate</th>
+                <th>Car</th>
+                <th>Year</th>
+                <th>Mileage</th>
+            </tr>
+
+            {% for v in vehicles %}
+            <tr>
+                <td>{{v.full_name}}</td>
+                <td>{{v.plate_number}}</td>
+                <td>{{v.brand}} {{v.model}}</td>
+                <td>{{v.year}}</td>
+                <td>{{v.mileage}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

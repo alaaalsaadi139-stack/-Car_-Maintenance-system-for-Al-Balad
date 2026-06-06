@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Customers
+{% endblock %}
+
+{% block content %}
+
+<section class="grid">
+
+    <form class="panel form" method="post">
+        <h2>Add Customer</h2>
+
+        <input name="full_name" placeholder="Full name" required>
+        <input name="phone" placeholder="Phone" required>
+        <input name="civil_id" placeholder="Civil ID">
+        <input name="email" placeholder="Email">
+        <input name="address" placeholder="Address">
+
+        <button>Add Customer</button>
+    </form>
+
+    <div class="panel">
+        <h2>Customer List</h2>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Civil ID</th>
+                <th>Address</th>
+            </tr>
+
+            {% for c in customers %}
+            <tr>
+                <td>{{c.full_name}}</td>
+                <td>{{c.phone}}</td>
+                <td>{{c.civil_id}}</td>
+                <td>{{c.address}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-body">
+
+<div class="login-card">
+    <div class="logo big">CM</div>
+
+    <h1>Car Maintenance System</h1>
+    <p>SQLite3 Database • Flask Web Application</p>
+
+    {% with messages=get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for cat,msg in messages %}
+                <div class="alert {{cat}}">{{msg}}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="post">
+        <label>Username</label>
+        <input name="username" placeholder="admin" required>
+
+        <label>Password</label>
+        <input name="password" type="password" placeholder="admin123" required>
+
+        <button>Login</button>
+    </form>
+
+    <div class="hint">
+        Admin: admin / admin123<br>
+        Staff: staff / staff123
+    </div>
+</div>
+
+</body>
+</html>

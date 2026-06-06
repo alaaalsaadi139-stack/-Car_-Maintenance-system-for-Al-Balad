@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Reports
+{% endblock %}
+
+{% block subtitle %}
+Income, service history and completed work
+{% endblock %}
+
+{% block content %}
+
+<section class="cards">
+    <div class="card wide">
+        <span>Total Paid Income</span>
+        <b>{{'%.3f'|format(total)}} OMR</b>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Maintenance Report</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Plate</th>
+            <th>Service</th>
+            <th>Price</th>
+            <th>Paid</th>
+            <th>Status</th>
+        </tr>
+
+        {% for r in report %}
+        <tr>
+            <td>#{{r.id}}</td>
+            <td>{{r.booking_date}}</td>
+            <td>{{r.full_name}}</td>
+            <td>{{r.plate_number}}</td>
+            <td>{{r.service_name}}</td>
+            <td>{{r.price}} OMR</td>
+            <td>{{r.paid}} OMR</td>
+            <td><span class="status">{{r.status}}</span></td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+
+{% endblock %}

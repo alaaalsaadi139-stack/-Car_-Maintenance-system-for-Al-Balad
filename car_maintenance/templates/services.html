@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Services
+{% endblock %}
+
+{% block content %}
+
+<section class="grid">
+
+    <form class="panel form" method="post">
+        <h2>Add Service</h2>
+
+        <input name="service_name" placeholder="Service name" required>
+
+        <textarea name="description" placeholder="Description"></textarea>
+
+        <input name="price" placeholder="Price OMR" type="number" step="0.001" required>
+
+        <input name="duration_minutes" placeholder="Duration minutes" type="number">
+
+        <button>Add Service</button>
+    </form>
+
+    <div class="panel">
+        <h2>Service Menu</h2>
+
+        <table>
+            <tr>
+                <th>Service</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Duration</th>
+            </tr>
+
+            {% for s in services %}
+            <tr>
+                <td>{{s.service_name}}</td>
+                <td>{{s.description}}</td>
+                <td>{{s.price}} OMR</td>
+                <td>{{s.duration_minutes}} min</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
